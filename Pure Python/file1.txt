@@ -1,0 +1,53 @@
+1- List all files in /usr/bin, find those containing "python", and save the list to python_files.txt.
+
+ Answer: ls /usr/bin | grep python >> files.txt
+ 
+------------------------------------- 
+ 2-Count how many user accounts exist on the system by parsing /etc/passwd.
+ 
+ ANswer: wc -l < /etc/passwd
+------------------------------------- 
+ 3-Find all files in your home directory modified in the last 7 days and save their paths to a file.
+ 
+ Answer:find ~ -type f -mtime -7  > recent_files.txt
+-------------------------------------
+4- Get a list of all running processes, filter for "firefox", and count how many instances are running.
+
+Answer: ps aux | grep -i firefox | grep -v grep | wc -l
+
+------------------------------------
+5- Monitor system logs in real-time, filtering only for "error" messages.
+
+Answer :tail -f /var/log/syslog | grep -i error
+
+----------------------------------
+6-Take the output of ls -l, extract just the file sizes (5th column), and sort them numerically.
+
+Answer:ls -l | awk '{print $5}' | sort -n
+--------------------------------
+
+7-Compare two sorted lists of email addresses and find which emails are unique to the first list.
+
+Answer:comm -23 list1.txt list2.txt
+--------------------------------
+8-Generate a random password (16 characters) using /dev/urandom.
+
+Answer:  tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 16
+------------------------------
+9-Check if a specific port (e.g., 80) is listening, without showing other output.
+
+Answer: ss -ltn 'sport = :80' | grep -q :80 && echo "Port 80 is listening" || echo "Port 80 is NOT listening"
+-----------------------------
+10-Calculate the total disk space used by all JPEG files in the current directory.
+
+Answer: du -ch *.jpg *.jpeg 2>/dev/null | tail -1
+-----------------------------
+11-Find the 10 largest files in a directory tree by scanning with find and sorting by size.
+
+Answer:find . -type f -exec du -b {} + | sort -rn | head -n 10
+
+---------------------------
+12-Create a simple "logger" that timestamps each line of input and appends it to a log file.
+
+Answer:-------------------
+
